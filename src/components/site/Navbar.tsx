@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.jpg.asset.json";
+import { withBase } from "@/lib/utils";
 
 export const sections = [
   { id: "home", label: "Home" },
@@ -52,7 +53,7 @@ export function Navbar() {
     >
       <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-2">
         <a href="#home" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={logo.url} alt="Baker's Castle logo" className="h-14 w-14 rounded-full object-contain" />
+          <img src={withBase(logo.url)} alt="Baker's Castle logo" className="h-14 w-14 rounded-full object-contain" />
           <span className="hidden font-display text-lg text-ivory sm:inline">Baker's Castle</span>
         </a>
 

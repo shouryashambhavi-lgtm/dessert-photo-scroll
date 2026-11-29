@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, X, ChevronLeft, ChevronRight, Instagram, MapPin, ArrowUp } from "lucide-react";
 import { desserts, cakes, categories, customCakes, type Category } from "@/data/menu";
 import logo from "@/assets/logo.jpg.asset.json";
+import { withBase } from "@/lib/utils";
 import { Eyebrow, Ornament, DietMark } from "./ui";
 
 const btnGold =
@@ -433,7 +434,7 @@ export function Contact() {
 
       <footer className="bg-burgundy py-12 text-ivory/70">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 px-5 text-center">
-          <img src={logo.url} alt="Baker's Castle logo" className="h-20 w-20 rounded-full object-contain" />
+          <img src={withBase(logo.url)} alt="Baker's Castle logo" className="h-20 w-20 rounded-full object-contain" />
           <p className="font-script text-xl italic text-champagne">Baker's Castle · Arera Colony, Bhopal</p>
           <p className="max-w-xl text-xs">
             An independent academic website-development project. This is not the official website of Baker's Castle and has not been commissioned or approved by the business.

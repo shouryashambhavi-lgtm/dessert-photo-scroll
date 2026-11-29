@@ -1,6 +1,8 @@
 // Product data for the Baker's Castle site.
 // Names come exactly from the supplied photos. No prices were supplied, so none are shown.
 
+import { withBase } from "@/lib/utils";
+
 type AssetPointer = { url: string };
 
 // Load every photo pointer once, keyed by file name (e.g. "d-000").
@@ -14,7 +16,8 @@ const customFiles = import.meta.glob<AssetPointer>("../assets/custom/*.asset.jso
 });
 
 function photo(id: string): string {
-  return dessertFiles[`../assets/desserts/${id}.webp.asset.json`]?.url ?? "";
+  const url = dessertFiles[`../assets/desserts/${id}.webp.asset.json`]?.url ?? "";
+  return url ? withBase(url) : "";
 }
 
 export type Category = "Cheesecakes" | "Pastries" | "Pies" | "Cinnamon Rolls" | "Brownies & Bakes" | "Other Desserts";
@@ -77,4 +80,5 @@ export const categories: Category[] = [
 export const customCakes: string[] = Object.keys(customFiles)
   .sort()
   .map((key) => customFiles[key]?.url ?? "")
-  .filter((url) => url !== "");
+  .filter((url) => url !== "")
+  .map(withBase);

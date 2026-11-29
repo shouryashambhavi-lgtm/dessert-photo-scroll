@@ -26,11 +26,9 @@ export default defineConfig({
     ...(isGitHubPages
       ? {
           router: { basepath: pagesBase },
-          spa: {
+          prerender: {
             enabled: true,
-            prerender: {
-              outputPath: "/index.html",
-            },
+            crawlLinks: true,
           },
         }
       : {}),

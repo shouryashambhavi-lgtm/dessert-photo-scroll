@@ -10,33 +10,91 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CakesRouteImport } from './routes/cakes'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CustomCakesRouteImport } from './routes/custom-cakes'
+import { Route as DessertsRouteImport } from './routes/desserts'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CakesRoute = CakesRouteImport.update({
+  id: '/cakes',
+  path: '/cakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CustomCakesRoute = CustomCakesRouteImport.update({
+  id: '/custom-cakes',
+  path: '/custom-cakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DessertsRoute = DessertsRouteImport.update({
+  id: '/desserts',
+  path: '/desserts',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cakes': typeof CakesRoute
+  '/contact': typeof ContactRoute
+  '/custom-cakes': typeof CustomCakesRoute
+  '/desserts': typeof DessertsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cakes': typeof CakesRoute
+  '/contact': typeof ContactRoute
+  '/custom-cakes': typeof CustomCakesRoute
+  '/desserts': typeof DessertsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/cakes': typeof CakesRoute
+  '/contact': typeof ContactRoute
+  '/custom-cakes': typeof CustomCakesRoute
+  '/desserts': typeof DessertsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/about' | '/cakes' | '/contact' | '/custom-cakes' | '/desserts'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/about' | '/cakes' | '/contact' | '/custom-cakes' | '/desserts'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/cakes'
+    | '/contact'
+    | '/custom-cakes'
+    | '/desserts'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CakesRoute: typeof CakesRoute
+  ContactRoute: typeof ContactRoute
+  CustomCakesRoute: typeof CustomCakesRoute
+  DessertsRoute: typeof DessertsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +106,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cakes': {
+      id: '/cakes'
+      path: '/cakes'
+      fullPath: '/cakes'
+      preLoaderRoute: typeof CakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/custom-cakes': {
+      id: '/custom-cakes'
+      path: '/custom-cakes'
+      fullPath: '/custom-cakes'
+      preLoaderRoute: typeof CustomCakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desserts': {
+      id: '/desserts'
+      path: '/desserts'
+      fullPath: '/desserts'
+      preLoaderRoute: typeof DessertsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CakesRoute: CakesRoute,
+  ContactRoute: ContactRoute,
+  CustomCakesRoute: CustomCakesRoute,
+  DessertsRoute: DessertsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

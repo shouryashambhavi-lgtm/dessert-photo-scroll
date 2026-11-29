@@ -2,7 +2,9 @@ import type { ReactNode } from "react";
 
 export function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
   return (
-    <p className={`font-script text-xl italic ${light ? "text-champagne" : "text-rose"}`}>{children}</p>
+    <p className={`font-script text-xl italic ${light ? "text-champagne" : "text-rose"}`}>
+      {children}
+    </p>
   );
 }
 

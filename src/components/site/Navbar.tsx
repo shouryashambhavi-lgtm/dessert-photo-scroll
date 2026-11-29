@@ -1,80 +1,83 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo.jpg.asset.json";
+import { navItems } from "@/data/navigation";
 import { withBase } from "@/lib/utils";
-
-export const sections = [
-  { id: "home", label: "Home" },
-  { id: "desserts", label: "Desserts" },
-  { id: "cakes", label: "Cakes" },
-  { id: "custom-cakes", label: "Custom Cakes" },
-  { id: "about", label: "About" },
-  { id: "contact", label: "Contact" },
-];
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("home");
   const [scrolled, setScrolled] = useState(false);
 
-  // Highlight the nav link for whichever section is currently on screen.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -50% 0px" },
-    );
-    for (const s of sections) {
-      const el = document.getElementById(s.id);
-      if (el) observer.observe(el);
-    }
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const next = window.scrollY > 20;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  const linkClass = (id: string) =>
-    `relative py-1 text-sm tracking-wide transition-colors ${
-      active === id ? "text-gold" : "text-ivory/85 hover:text-champagne"
-    }`;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-all ${
-        scrolled ? "border-gold/30 bg-berry/95 shadow-lg backdrop-blur" : "border-transparent bg-berry/70 backdrop-blur-sm"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200 ${
+        scrolled ? "border-gold/30 bg-berry shadow-lg" : "border-transparent bg-berry/95"
       }`}
     >
-      <nav className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-2">
-        <a href="#home" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
-          <img src={withBase(logo.url)} alt="Baker's Castle logo" className="h-14 w-14 rounded-full object-contain" />
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-4 px-5 py-2"
+      >
+        <Link to="/" className="flex shrink-0 items-center gap-3" onClick={() => setOpen(false)}>
+          <img
+            src={withBase(logo.url)}
+            alt="Baker's Castle logo"
+            width={56}
+            height={56}
+            decoding="async"
+            className="h-14 w-14 rounded-full object-contain"
+          />
           <span className="hidden font-display text-lg text-ivory sm:inline">Baker's Castle</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className={linkClass(s.id)} aria-current={active === s.id ? "true" : undefined}>
-                {s.label}
-                {active === s.id && <span className="absolute -bottom-1 left-0 h-px w-full bg-gold" />}
-              </a>
+          {navItems.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
+                className="relative py-1 text-sm tracking-wide transition-colors"
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className={isActive ? "text-gold" : "text-ivory/85 hover:text-champagne"}>
+                      {item.label}
+                    </span>
+                    {isActive && <span className="absolute -bottom-1 left-0 h-px w-full bg-gold" />}
+                  </>
+                )}
+              </Link>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#enquiry"
+          <Link
+            to="/custom-cakes"
+            hash="enquiry"
             className="hidden rounded-full border border-gold bg-gold px-5 py-2 text-sm font-medium text-plum transition hover:bg-champagne sm:inline-block"
           >
             Enquire Now
-          </a>
+          </Link>
           <button
             type="button"
             className="rounded-md p-2 text-ivory lg:hidden"
@@ -89,25 +92,31 @@ export function Navbar() {
 
       {open && (
         <ul className="border-t border-gold/20 bg-berry px-5 pb-5 lg:hidden">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
+          {navItems.map((item) => (
+            <li key={item.to}>
+              <Link
+                to={item.to}
+                activeOptions={{ exact: item.to === "/" }}
                 onClick={() => setOpen(false)}
-                className={`block border-b border-ivory/10 py-3 ${active === s.id ? "text-gold" : "text-ivory"}`}
+                className="block border-b border-ivory/10 py-3"
               >
-                {s.label}
-              </a>
+                {({ isActive }) => (
+                  <span className={isActive ? "font-medium text-gold" : "text-ivory"}>
+                    {item.label}
+                  </span>
+                )}
+              </Link>
             </li>
           ))}
           <li>
-            <a
-              href="#enquiry"
+            <Link
+              to="/custom-cakes"
+              hash="enquiry"
               onClick={() => setOpen(false)}
               className="mt-4 block rounded-full bg-gold py-3 text-center font-medium text-plum"
             >
               Enquire Now
-            </a>
+            </Link>
           </li>
         </ul>
       )}

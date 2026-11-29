@@ -1,23 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero, Desserts, Cakes, CustomCakes, About, Contact } from "@/components/site/Sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Baker's Castle — Desserts & Custom Cakes, Bhopal" },
+      { name: "description", content: "Cheesecakes, pastries, cakes and custom cake inspirations from Baker's Castle, Arera Colony, Bhopal." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Desserts />
+        <Cakes />
+        <CustomCakes />
+        <About />
+        <Contact />
+      </main>
+    </>
   );
 }

@@ -68,10 +68,7 @@ export function Footer() {
               </Link>
             ))}
           </nav>
-          <p className="max-w-xl text-xs text-ivory/65">
-            An independent academic website-development project. This is not the official website of
-            Baker's Castle and has not been commissioned or approved by the business.
-          </p>
+      
         </div>
       </footer>
 

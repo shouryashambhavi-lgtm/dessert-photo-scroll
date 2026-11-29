@@ -519,9 +519,7 @@ export function Hero() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-cocoa/40">
-            ✦ Representative reviews — academic prototype
-          </p>
+        
         </div>
       </div>
 
@@ -949,9 +947,7 @@ function EnquiryForm() {
           Share your occasion, date and design ideas. Reference photos help us understand the look
           you have in mind.
         </p>
-        <p className="mt-8 rounded-xl border border-gold/40 p-4 text-xs text-champagne">
-          Note: this is an academic prototype. Enquiries are not sent to the bakery.
-        </p>
+      
       </div>
       {sentName ? (
         <div className="flex flex-col items-center justify-center p-10 text-center" role="status">

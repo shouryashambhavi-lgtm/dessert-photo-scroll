@@ -741,15 +741,9 @@ export function Cakes() {
           ))}
         </div>
 
-        <div className="mt-16 rounded-3xl border border-gold/40 p-10 text-center">
+              <div className="mt-16 rounded-3xl border border-gold/40 p-10 text-center">
           <h2 className="font-display text-3xl">Looking for Something Personalised?</h2>
           <Link to="/custom-cakes" className={`${btnGold} mt-6`}>
-            Explore Custom Cakes
-          </Link>
-        </div>
-      </div>
-    </section>
- 
             Explore Custom Cakes
           </Link>
         </div>

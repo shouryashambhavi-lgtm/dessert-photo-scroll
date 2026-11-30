@@ -354,6 +354,7 @@ export function Hero() {
                     </div>
                     <div className="p-4">
                       <h3 className="text-sm font-medium text-cocoa md:text-base">{d.name}</h3>
+                      <p className="mt-1 text-sm font-semibold text-burgundy">{d.price}</p>
                       <Link
                         to="/desserts"
                         className="mt-2 inline-block text-xs font-medium text-berry hover:text-rose"

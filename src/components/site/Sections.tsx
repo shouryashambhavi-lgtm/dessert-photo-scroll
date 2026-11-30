@@ -259,18 +259,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Scroll indicator */}
-        <div className="mt-16 flex justify-center">
-          <div
-            className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-ivory/30 p-1"
-            aria-hidden="true"
-          >
-            <div
-              className="h-2 w-1 rounded-full bg-gold"
-              style={{ animation: "floatY 1.5s ease-in-out infinite" }}
-            />
-          </div>
-        </div>
+    
       </div>
 
       {/* ── Stats bar ──────────────────────────────────────────────── */}
